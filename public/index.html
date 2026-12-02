@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10100f" />
+  <title>年度专辑对决 · Apple Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://js-cdn.music.apple.com/musickit/v1/musickit.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="年度专辑对决首页"><span class="mark">A</span><span>ALBUM / BRACKET</span></a>
+      <div class="top-meta"><span class="live-dot"></span> PERSONAL MUSIC RANKING</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR YEAR IN ALBUMS · <span id="heroYear">2026</span></p>
+      <h1>哪一张专辑，<br><em>才是你的年度第一？</em></h1>
+      <p class="hero-copy">让喜欢正面交锋。随机配对、逐轮晋级，最后选出年度冠军。</p>
+      <div class="hero-line"><span></span><span class="line-label">A PERSONAL ALBUM TOURNAMENT</span></div>
+    </section>
+
+    <section class="setup panel" id="setupPanel">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / CONNECT & COLLECT</p><h2>从你的资料库开始</h2></div>
+        <span class="step-tag">SETUP</span>
+      </div>
+      <div class="setup-grid">
+        <label class="field"><span>发行年份</span><input id="yearInput" type="number" min="1900" max="2100" value="2026"></label>
+        <label class="toggle-field"><span><strong>仅筛选已标记为收藏的专辑</strong><small>关闭后，将纳入资料库中该年份的全部专辑</small></span><input id="favoritesOnly" type="checkbox" checked><i></i></label>
+      </div>
+      <div class="setup-actions">
+        <button class="button button-primary" id="connectButton"><span class="apple-mark">●</span> Apple Music 自动授权读取 <span class="arrow">↗</span></button>
+        <p class="microcopy" id="autoAuthHint">通过 Apple 官方授权 · 不会读取或保存你的 Apple ID 密码</p>
+      </div>
+      <div class="import-divider"><span>或者使用备用导入方式</span></div>
+      <div class="import-box">
+        <div class="import-copy">
+          <strong>导入 Apple Music 资料库 XML</strong>
+          <span>支持 Mac「音乐」App 或 Windows iTunes 导出的完整资料库 XML。文件在浏览器本地解析，不会上传到网站。</span>
+        </div>
+        <input id="libraryFileInput" type="file" accept=".xml,application/xml,text/xml" hidden>
+        <button class="button button-outline" id="importButton" type="button">选择 XML 文件 <span class="arrow">↥</span></button>
+      </div>
+      <p class="import-help">Mac：音乐 App → 文件 → 资料库 → 导出资料库。Windows：iTunes → 文件 → 资料库 → 导出资料库。<a href="https://support.apple.com/en-gb/guide/music/mus27cd5060f/mac" target="_blank" rel="noreferrer">查看 Apple Mac 说明</a> · <a href="https://support.apple.com/en-sg/guide/itunes/itns2998/windows" target="_blank" rel="noreferrer">查看 Apple Windows 说明</a></p>
+      <div class="notice" id="notice" role="status" aria-live="polite">连接 Apple Music 或导入 XML 后，将自动统计符合条件的专辑。</div>
+      <div class="preview hidden" id="preview">
+        <div class="preview-stat"><strong id="albumCount">0</strong><span>张符合条件的专辑</span></div>
+        <div class="preview-copy" id="previewCopy"></div>
+        <button class="button button-dark" id="startButton">开始随机抽签 <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="tournament hidden" id="tournamentPanel">
+      <div class="section-head tournament-head">
+        <div><p class="eyebrow" id="tournamentEyebrow">02 / THE TOURNAMENT</p><h2 id="tournamentTitle">第一轮 · 选择你更喜欢的专辑</h2></div>
+        <span class="step-tag" id="roundTag">ROUND 01</span>
+      </div>
+      <div class="progress-row"><span id="matchLabel">MATCH 01 / 01</span><span id="progressLabel">0% COMPLETE</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="match-hint" id="matchHint">不用想太久，凭第一直觉选出更喜欢的一张。</p>
+      <div class="versus" id="matchArea"></div>
+      <div class="bottom-note"><span>YOUR TASTE, YOUR RULES.</span><button class="text-button" id="restartButton">重新开始 ↺</button></div>
+    </section>
+
+    <section class="results hidden" id="resultsPanel">
+      <div class="result-hero"><p class="eyebrow">03 / THE FINAL VERDICT</p><h2>你的年度专辑榜单<span>。</span></h2><p id="resultSubhead">由你亲手选出的年度排名。</p></div>
+      <div class="podium" id="podium"></div>
+      <div class="result-actions"><button class="button button-primary" id="newTournamentButton">再来一场 <span class="arrow">↗</span></button><button class="button button-outline" id="exportButton">导出排名 ↓</button></div>
+      <p class="result-footnote">这是本次随机淘汰赛产生的名次，不代表每张专辑都经过彼此比较。</p>
+    </section>
+
+    <footer class="footer"><span>MADE FOR THE LOVE OF ALBUMS</span><span>CLOUD READY · APPLE MUSICKIT + XML IMPORT</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

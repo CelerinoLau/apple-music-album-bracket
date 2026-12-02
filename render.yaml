@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: album-bracket
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
